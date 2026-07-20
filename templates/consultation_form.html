@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}提交问诊{% endblock %}
+{% block content %}
+<h2>提交问诊</h2>
+<hr>
+<div class="col-md-8">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">选择宠物 *</label>
+            <select name="pet_id" class="form-select" required>
+                <option value="">-- 请选择 --</option>
+                {% for p in pets %}
+                <option value="{{ p.pet_id }}">{{ p.pet_name }} ({{ p.species }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">问题描述 *</label>
+            <textarea name="question" class="form-control" rows="5" required
+                      placeholder="请详细描述宠物的情况，如：症状、持续多久、有无异常行为等"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交问诊</button>
+        <a href="{{ url_for('consultation_list') }}" class="btn btn-secondary">返回</a>
+    </form>
+</div>
+{% endblock %}

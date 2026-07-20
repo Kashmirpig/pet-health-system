@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 - 宠物健康管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">欢迎回来，{{ session.username }}</h2>
+    </div>
+    <div class="text-end">
+        <a href="{{ url_for('pet_add') }}" class="btn btn-primary">+ 添加宠物</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card stat-pets">
+            <div class="stat-icon">🐶</div>
+            <div class="stat-label">我的宠物</div>
+            <div class="stat-value">{{ pet_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card stat-alerts">
+            <div class="stat-icon">⏰</div>
+            <div class="stat-label">待处理提醒</div>
+            <div class="stat-value">{{ due_reminders }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card stat-consult">
+            <div class="stat-icon">💬</div>
+            <div class="stat-label">待回复问诊</div>
+            <div class="stat-value">{{ pending_consultations }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center py-3">
+                <strong>⏰ 近期提醒</strong>
+                <a href="{{ url_for('reminder_list') }}" class="text-decoration-none" style="font-size:0.85rem;">全部 →</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_reminders %}
+                <table class="table mb-0">
+                    <tbody>
+                        {% for r in recent_reminders %}
+                        <tr>
+                            <td class="ps-3">{{ r.pet.pet_name }}</td>
+                            <td>
+                                {% if r.reminder_type == '喂食' %}🍖
+                                {% elif r.reminder_type == '驱虫' %}💊
+                                {% elif r.reminder_type == '疫苗' %}💉
+                                {% else %}📌{% endif %}
+                                {{ r.reminder_type }}
+                            </td>
+                            <td class="text-muted" style="font-size:0.85rem;">{{ r.reminder_time.strftime('%m-%d %H:%M') }}</td>
+                            <td class="text-end pe-3">
+                                {% if r.is_completed %}
+                                <span class="badge bg-success-subtle text-success">已完成</span>
+                                {% else %}
+                                <span class="badge bg-warning-subtle text-warning">待完成</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted text-center py-4 mb-0">暂无提醒，<a href="{{ url_for('reminder_add') }}">添加一条</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center py-3">
+                <strong>💬 最近问诊</strong>
+                <a href="{{ url_for('consultation_list') }}" class="text-decoration-none" style="font-size:0.85rem;">全部 →</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_consultations %}
+                <table class="table mb-0">
+                    <tbody>
+                        {% for c in recent_consultations %}
+                        <tr>
+                            <td class="ps-3">{{ c.pet.pet_name }}</td>
+                            <td>{{ c.question[:20] }}{% if c.question|length > 20 %}...{% endif %}</td>
+                            <td class="text-muted" style="font-size:0.85rem;">{{ c.ask_time.strftime('%m-%d') }}</td>
+                            <td class="text-end pe-3">
+                                {% if c.status == 'pending' %}
+                                <span class="badge bg-warning-subtle text-warning">待回复</span>
+                                {% else %}
+                                <span class="badge bg-success-subtle text-success">已回复</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted text-center py-4 mb-0">暂无问诊记录</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center py-3">
+                <strong>🐶 我的宠物</strong>
+                <a href="{{ url_for('pet_list') }}" class="text-decoration-none" style="font-size:0.85rem;">管理 →</a>
+            </div>
+            <div class="card-body">
+                {% if my_pets %}
+                <div class="row g-3">
+                    {% for pet in my_pets %}
+                    <div class="col-md-3 col-6">
+                        <a href="{{ url_for('pet_detail', pet_id=pet.pet_id) }}" class="text-decoration-none">
+                            <div class="text-center p-3 rounded-3" style="background:#f8f9fb; transition: background 0.2s;"
+                                 onmouseover="this.style.background='#eef0f4'" onmouseout="this.style.background='#f8f9fb'">
+                                <div style="font-size:2rem;">{% if pet.species == '狗' %}🐶{% elif pet.species == '猫' %}🐱{% else %}🐾{% endif %}</div>
+                                <div class="fw-semibold mt-1" style="font-size:0.9rem;">{{ pet.pet_name }}</div>
+                                <div class="text-muted" style="font-size:0.75rem;">{{ pet.species }}{% if pet.breed %} · {{ pet.breed }}{% endif %}</div>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3 mb-0">还没有宠物，<a href="{{ url_for('pet_add') }}">添加一只</a> 开始管理吧</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,355 @@
+/* === 宠物健康管理系统 - 可爱温暖风格 === */
+
+/* ---- 基础 ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fdf7f3;
+    color: #4a3f3a;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ---- 导航栏 ---- */
+.navbar {
+    background: #fff !important;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f3ede8;
+}
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #4a3f3a !important;
+}
+.navbar .nav-link {
+    color: #8b7e74 !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+}
+.navbar .nav-link:hover {
+    color: #e8786b !important;
+    background: #fef5f3;
+}
+
+/* ---- 卡片 ---- */
+.card {
+    background: #fff;
+    border: 1px solid #f3ede8;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    transition: box-shadow 0.25s, transform 0.25s;
+    overflow: hidden;
+}
+.card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+}
+.card-header {
+    background: #fff !important;
+    border-bottom: 1px solid #f3ede8;
+}
+
+/* ---- 仪表盘统计卡片 ---- */
+.stat-card {
+    border: none;
+    border-radius: 24px;
+    padding: 1.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+}
+.stat-card .stat-icon {
+    font-size: 2.6rem;
+    position: absolute;
+    right: 1.2rem;
+    top: 1rem;
+}
+.stat-card .stat-value {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+    margin-bottom: 0.3rem;
+}
+.stat-pets    { background: #fef0ec; }
+.stat-alerts  { background: #fff7ed; }
+.stat-consult { background: #effaf5; }
+.stat-pets    .stat-value { color: #e8786b; }
+.stat-alerts  .stat-value { color: #f59e4b; }
+.stat-consult .stat-value { color: #5bb898; }
+.stat-pets    .stat-label, .stat-pets    .stat-icon { color: #e8786b; }
+.stat-alerts  .stat-label, .stat-alerts  .stat-icon { color: #f59e4b; }
+.stat-consult .stat-label, .stat-consult .stat-icon { color: #5bb898; }
+
+/* ---- 按钮 ---- */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.55rem 1.4rem;
+    transition: all 0.2s;
+    border: none;
+}
+.btn-primary {
+    background: #e8786b;
+    color: #fff;
+}
+.btn-primary:hover {
+    background: #d9665a;
+    box-shadow: 0 4px 16px rgba(232,120,107,0.35);
+}
+.btn-outline-primary {
+    color: #e8786b;
+    border: 1.5px solid #e8786b;
+    background: transparent;
+}
+.btn-outline-primary:hover {
+    background: #e8786b;
+    border-color: #e8786b;
+    color: #fff;
+}
+.btn-outline-secondary {
+    color: #8b7e74;
+    border: 1.5px solid #d5ccc4;
+    background: transparent;
+}
+.btn-outline-secondary:hover {
+    background: #f5f0ec;
+    border-color: #8b7e74;
+    color: #4a3f3a;
+}
+.btn-sm {
+    border-radius: 8px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+}
+.btn-outline-danger {
+    color: #d4a09a;
+    border: 1.5px solid #f0d8d4;
+    background: transparent;
+}
+.btn-outline-danger:hover {
+    background: #fef5f3;
+    border-color: #e8786b;
+    color: #e8786b;
+}
+
+/* ---- 表格 ---- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+}
+.table th {
+    font-weight: 600;
+    color: #a3968b;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #f3ede8;
+    padding: 0.75rem 1rem;
+}
+.table td {
+    padding: 0.7rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #faf5f1;
+}
+.table tbody tr {
+    transition: background 0.15s;
+}
+.table tbody tr:hover {
+    background: #fefaf7;
+}
+
+/* ---- 表单 ---- */
+.form-control, .form-select {
+    border: 1.5px solid #e8ded6;
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #e8786b;
+    box-shadow: 0 0 0 4px rgba(232,120,107,0.08);
+    outline: none;
+}
+.form-label {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #6b5e54;
+    margin-bottom: 0.35rem;
+}
+.form-control-lg {
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    border-radius: 14px;
+}
+
+/* ---- 登录/注册页面 ---- */
+.auth-page {
+    margin: -1.5rem -12px 0;
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdf7f3;
+}
+.auth-container {
+    display: flex;
+    width: 920px;
+    min-height: 540px;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+.auth-left {
+    flex: 0 0 350px;
+    background: linear-gradient(160deg, #fef0ec 0%, #fde3db 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 2.5rem;
+    border-right: 1px solid #f8e0d8;
+}
+.auth-left .auth-logo {
+    font-size: 3.2rem;
+    margin-bottom: 1.25rem;
+}
+.auth-left h2 {
+    color: #4a3f3a;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+}
+.auth-left p {
+    color: #a0897c;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.auth-features {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+.auth-feature {
+    font-size: 0.85rem;
+    color: #8b7268;
+    font-weight: 500;
+}
+.auth-feature .feature-icon {
+    display: inline-block;
+    width: 26px;
+    text-align: center;
+    margin-right: 0.5rem;
+}
+.auth-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 3rem;
+}
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 340px;
+}
+.auth-form-wrapper h4 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #4a3f3a;
+    margin-bottom: 0.25rem;
+}
+
+/* ---- 提醒 ---- */
+.alert {
+    border: none;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    padding: 0.75rem 1.25rem;
+    animation: fadeIn 0.3s ease;
+}
+.alert-success {
+    background: #fef5f3;
+    color: #d98174;
+}
+.alert-danger {
+    background: #fef0ec;
+    color: #e8786b;
+}
+.alert-warning {
+    background: #fff7ed;
+    color: #f59e4b;
+}
+.alert-info {
+    background: #f5f0ec;
+    color: #8b7e74;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- 徽章 ---- */
+.badge {
+    font-weight: 600;
+    font-size: 0.72rem;
+    padding: 0.3em 0.7em;
+    border-radius: 8px;
+}
+
+/* ---- 页面标题 ---- */
+h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    color: #4a3f3a;
+}
+hr {
+    border-top: 1px solid #f3ede8;
+    opacity: 1;
+}
+
+/* ---- 面包屑 ---- */
+.breadcrumb {
+    background: none;
+    padding: 0;
+    font-size: 0.85rem;
+}
+.breadcrumb-item a {
+    color: #e8786b;
+    text-decoration: none;
+    font-weight: 500;
+}
+.breadcrumb-item.active {
+    color: #a3968b;
+}
+
+/* ---- 链接 ---- */
+a { color: #e8786b; text-decoration: none; }
+a:hover { color: #d9665a; text-decoration: underline; }
+
+/* ---- 容器 ---- */
+.container { max-width: 1040px; }
+
+/* ---- 选中/激活态 ---- */
+.form-check-input:checked {
+    background-color: #e8786b;
+    border-color: #e8786b;
+}

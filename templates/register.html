@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}注册 - 宠物健康管理系统{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">🐾</div>
+                <h2>加入我们</h2>
+                <p>创建账号，开始管理爱宠健康</p>
+            </div>
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <span class="feature-icon">📋</span> 电子病历档案
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">⏰</span> 智能护理提醒
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">💬</span> 兽医在线问诊
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-wrapper">
+                <h4>创建账号</h4>
+                <p class="text-muted" style="font-size:0.85rem;">请填写以下信息</p>
+                <form method="post" id="registerForm">
+                    <div class="mb-3">
+                        <label class="form-label">注册身份 *</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" value="user" id="roleUser" checked>
+                                <label class="form-check-label" for="roleUser">宠物主人</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" value="vet" id="roleVet">
+                                <label class="form-check-label" for="roleVet">兽医</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3" id="licenseGroup" style="display: none;">
+                        <input type="text" name="license_no" class="form-control"
+                               placeholder="执业证书编号 *">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" name="username" class="form-control"
+                               placeholder="用户名 *" required autocomplete="off">
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control"
+                               placeholder="密码 *" required autocomplete="new-password">
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="邮箱 *" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" name="phone" class="form-control" placeholder="手机号 *" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">注 册</button>
+                </form>
+                <div class="text-center mt-4" style="font-size: 0.9rem;">
+                    已有账号？<a href="{{ url_for('index') }}">返回登录 →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('input[name="role"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        document.getElementById('licenseGroup').style.display = this.value === 'vet' ? 'block' : 'none';
+        const licenseInput = document.querySelector('input[name="license_no"]');
+        if (this.value === 'vet') licenseInput.setAttribute('required', '');
+        else licenseInput.removeAttribute('required');
+    });
+});
+</script>
+{% endblock %}

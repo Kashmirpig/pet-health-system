@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\zhang\\anaconda3\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "terminal.integrated.env.windows": {
+        "PATH": "C:\\Users\\zhang\\anaconda3;C:\\Users\\zhang\\anaconda3\\Scripts;${env:PATH}"
+    }
+}

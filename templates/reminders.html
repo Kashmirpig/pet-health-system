@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}提醒管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>⏰ 提醒管理</h2>
+    <a href="{{ url_for('reminder_add') }}" class="btn btn-primary">+ 添加提醒</a>
+</div>
+<hr>
+{% if reminders %}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>宠物</th>
+            <th>类型</th>
+            <th>提醒时间</th>
+            <th>描述</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reminders %}
+        <tr class="{% if r.is_completed %}table-secondary{% endif %}">
+            <td>{{ r.pet.pet_name }}</td>
+            <td>
+                {% if r.reminder_type == '喂食' %}🍖
+                {% elif r.reminder_type == '驱虫' %}💊
+                {% elif r.reminder_type == '疫苗' %}💉
+                {% else %}📌{% endif %}
+                {{ r.reminder_type }}
+            </td>
+            <td>{{ r.reminder_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ r.description or '-' }}</td>
+            <td>
+                {% if r.is_completed %}
+                <span class="badge bg-success">已完成</span>
+                {% else %}
+                <span class="badge bg-warning text-dark">未完成</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('reminder_toggle', reminder_id=r.reminder_id) }}"
+                   class="btn btn-sm {% if r.is_completed %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                    {% if r.is_completed %}撤销{% else %}完成{% endif %}
+                </a>
+                <form method="post" action="{{ url_for('reminder_delete', reminder_id=r.reminder_id) }}"
+                      style="display:inline;" onsubmit="return confirm(`确定删除这条提醒吗？`)">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted text-center py-5">暂无提醒记录</p>
+{% endif %}
+{% endblock %}

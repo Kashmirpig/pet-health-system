@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{% if pet %}编辑宠物{% else %}添加宠物{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if pet %}编辑宠物{% else %}添加宠物{% endif %}</h2>
+<hr>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">宠物名称 *</label>
+                            <input type="text" name="pet_name" class="form-control" required
+                                   value="{{ pet.pet_name if pet else '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">种类 *</label>
+                            <select name="species" class="form-select" required>
+                                <option value="狗" {% if pet and pet.species == '狗' %}selected{% endif %}>狗</option>
+                                <option value="猫" {% if pet and pet.species == '猫' %}selected{% endif %}>猫</option>
+                                <option value="其他" {% if pet and pet.species == '其他' %}selected{% endif %}>其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">品种</label>
+                            <input type="text" name="breed" class="form-control"
+                                   value="{{ pet.breed if pet else '' }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">出生日期</label>
+                            <input type="date" name="birth_date" class="form-control"
+                                   value="{{ pet.birth_date if pet and pet.birth_date else '' }}">
+                            <div class="form-text" style="font-size: 0.7rem;">
+                                {% if pet and pet.birth_date %}当前：{{ pet.age_display() }}{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">性别</label>
+                            <select name="gender" class="form-select">
+                                <option value="">不选择</option>
+                                <option value="公" {% if pet and pet.gender == '公' %}selected{% endif %}>公</option>
+                                <option value="母" {% if pet and pet.gender == '母' %}selected{% endif %}>母</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">体重（kg）</label>
+                        <input type="number" name="weight" class="form-control" step="0.1" min="0.1"
+                               value="{{ pet.weight if pet else '' }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">{% if pet %}保存修改{% else %}添加宠物{% endif %}</button>
+                    <a href="{{ url_for('pet_list') }}" class="btn btn-secondary">返回</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

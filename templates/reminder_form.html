@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}添加提醒{% endblock %}
+{% block content %}
+<h2>添加提醒</h2>
+<hr>
+<div class="col-md-8">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">选择宠物 *</label>
+            <select name="pet_id" class="form-select" required>
+                <option value="">-- 请选择 --</option>
+                {% for p in pets %}
+                <option value="{{ p.pet_id }}">{{ p.pet_name }} ({{ p.species }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">提醒类型 *</label>
+            <select name="reminder_type" class="form-select" required>
+                <option value="喂食">🍖 喂食</option>
+                <option value="驱虫">💊 驱虫</option>
+                <option value="疫苗">💉 疫苗</option>
+                <option value="体检">🏥 体检</option>
+                <option value="洗澡">🛁 洗澡</option>
+                <option value="其他">📌 其他</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">提醒时间 *</label>
+            <input type="datetime-local" name="reminder_time" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">描述</label>
+            <input type="text" name="description" class="form-control" placeholder="例如：给旺财吃驱虫药">
+        </div>
+        <button type="submit" class="btn btn-primary">添加提醒</button>
+        <a href="{{ url_for('reminder_list') }}" class="btn btn-secondary">返回</a>
+    </form>
+</div>
+{% endblock %}

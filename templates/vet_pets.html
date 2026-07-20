@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}宠物档案 - 兽医工作台{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('vet_dashboard') }}">兽医工作台</a></li>
+        <li class="breadcrumb-item active">宠物档案</li>
+    </ol>
+</nav>
+<h2>📋 所有宠物档案</h2>
+<p class="text-muted" style="font-size: 0.85rem;">查看所有注册宠物的基本信息</p>
+<hr>
+{% if pets %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>宠物名称</th>
+                <th>种类</th>
+                <th>品种</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>体重</th>
+                <th>主人</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in pets %}
+            <tr>
+                <td><strong>{{ row.pet_name }}</strong></td>
+                <td>{{ row.species }}</td>
+                <td>{{ row.breed or '-' }}</td>
+                <td>{{ row.age_display() }}</td>
+                <td>{{ row.gender or '-' }}</td>
+                <td>{{ row.weight or '-' }}kg</td>
+                <td>{{ row.owner.username }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted text-center py-5">暂无宠物档案</p>
+{% endif %}
+{% endblock %}

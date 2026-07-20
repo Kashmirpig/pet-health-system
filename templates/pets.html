@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}宠物管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>🐶 宠物管理</h2>
+    <a href="{{ url_for('pet_add') }}" class="btn btn-primary">+ 添加宠物</a>
+</div>
+<hr>
+{% if pets %}
+<div class="row">
+    {% for pet in pets %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ pet.pet_name }}
+                    <small class="text-muted">({{ pet.species }})</small>
+                </h5>
+                <p class="card-text mb-1">品种：{{ pet.breed or '未填写' }}</p>
+                <p class="card-text mb-1">年龄：{{ pet.age_display() }} | 性别：{{ pet.gender or '-' }}</p>
+                <p class="card-text">体重：{{ pet.weight or '-' }}kg</p>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('pet_detail', pet_id=pet.pet_id) }}" class="btn btn-sm btn-outline-primary">详情</a>
+                    <a href="{{ url_for('pet_edit', pet_id=pet.pet_id) }}" class="btn btn-sm btn-outline-secondary">编辑</a>
+                    <form method="post" action="{{ url_for('pet_delete', pet_id=pet.pet_id) }}"
+                          onsubmit="return confirm(`确定删除 {{ pet.pet_name }} 吗？相关病历、提醒、问诊也会删除。`)">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <p class="fs-4">还没有添加宠物</p>
+    <a href="{{ url_for('pet_add') }}" class="btn btn-primary">添加第一只宠物</a>
+</div>
+{% endif %}
+{% endblock %}

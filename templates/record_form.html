@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}添加病历 - {{ pet.pet_name }}{% endblock %}
+{% block content %}
+<h2>为 {{ pet.pet_name }} 添加病历</h2>
+<hr>
+<div class="col-md-8">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">就诊日期 *</label>
+            <input type="date" name="visit_date" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">兽医姓名</label>
+            <input type="text" name="vet_name" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">诊断内容</label>
+            <textarea name="diagnosis" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">治疗方案</label>
+            <textarea name="treatment" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">添加病历</button>
+        <a href="{{ url_for('pet_detail', pet_id=pet.pet_id) }}" class="btn btn-secondary">返回</a>
+    </form>
+</div>
+{% endblock %}

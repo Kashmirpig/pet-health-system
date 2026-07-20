@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}问诊详情{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('consultation_list') }}">在线问诊</a></li>
+        <li class="breadcrumb-item active">问诊详情</li>
+    </ol>
+</nav>
+<h2>💬 问诊详情</h2>
+<hr>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">基本信息</h5>
+                <p class="mb-1"><strong>宠物：</strong>{{ pet.pet_name }}（{{ pet.species }}{% if pet.breed %} / {{ pet.breed }}{% endif %}）</p>
+                <p class="mb-1"><strong>提交时间：</strong>{{ c.ask_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p class="mb-1"><strong>状态：</strong>
+                    {% if c.status == 'pending' %}
+                    <span class="badge bg-warning text-dark">待回复</span>
+                    {% else %}
+                    <span class="badge bg-success">已回复</span>
+                    {% endif %}
+                </p>
+                {% if c.reply_time %}
+                <p class="mb-0"><strong>回复时间：</strong>{{ c.reply_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">问题描述</h5>
+                <div class="p-3 rounded" style="background: #f7f8fa; white-space: pre-wrap;">{{ c.question }}</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">兽医回复</h5>
+                {% if c.answer %}
+                <div class="p-3 rounded" style="background: #f0faf5; white-space: pre-wrap;">{{ c.answer }}</div>
+                {% else %}
+                <p class="text-muted">暂无回复，请耐心等待</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<a href="{{ url_for('consultation_list') }}" class="btn btn-secondary">返回列表</a>
+{% endblock %}

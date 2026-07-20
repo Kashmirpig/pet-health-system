@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ pet.pet_name }} - 宠物详情{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('pet_list') }}">宠物管理</a></li>
+        <li class="breadcrumb-item active">{{ pet.pet_name }}</li>
+    </ol>
+</nav>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4>{{ pet.pet_name }}</h4>
+                <p class="mb-1"><strong>种类：</strong>{{ pet.species }}</p>
+                <p class="mb-1"><strong>品种：</strong>{{ pet.breed or '未填写' }}</p>
+                <p class="mb-1"><strong>年龄：</strong>{{ pet.age_display() }}</p>
+                <p class="mb-1"><strong>性别：</strong>{{ pet.gender or '-' }}</p>
+                <p class="mb-1"><strong>体重：</strong>{{ pet.weight or '-' }}kg</p>
+                <hr>
+                <a href="{{ url_for('pet_edit', pet_id=pet.pet_id) }}" class="btn btn-sm btn-outline-secondary">编辑信息</a>
+                <a href="{{ url_for('record_add', pet_id=pet.pet_id) }}" class="btn btn-sm btn-outline-info">添加病历</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h5>📋 病历记录</h5>
+        <hr>
+        {% if records %}
+            {% for r in records %}
+            <div class="card mb-2">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="mb-1"><strong>就诊日期：</strong>{{ r.visit_date }}</p>
+                            <p class="mb-1"><strong>兽医：</strong>{{ r.vet_name or '未记录' }}</p>
+                            <p class="mb-1"><strong>诊断：</strong>{{ r.diagnosis or '无' }}</p>
+                            <p class="mb-0"><strong>治疗方案：</strong>{{ r.treatment or '无' }}</p>
+                        </div>
+                        <form method="post" action="{{ url_for('record_delete', pet_id=pet.pet_id, record_id=r.record_id) }}"
+                              onsubmit="return confirm('确定删除这条病历吗？')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">暂无病历记录</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

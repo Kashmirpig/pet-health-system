@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}回复问诊{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('vet_dashboard') }}">兽医工作台</a></li>
+        <li class="breadcrumb-item active">回复问诊</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">问诊信息</h5>
+                <p class="mb-1"><strong>宠物主人：</strong>{{ owner.username }}</p>
+                <p class="mb-1"><strong>宠物：</strong>{{ pet.pet_name }}（{{ pet.species }}{% if pet.breed %} / {{ pet.breed }}{% endif %}）</p>
+                <p class="mb-1"><strong>年龄：</strong>{{ pet.age_display() }} | <strong>性别：</strong>{{ pet.gender or '-' }}</p>
+                <p class="mb-1"><strong>提交时间：</strong>{{ c.ask_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                <hr>
+                <p class="mb-0"><strong>问题描述：</strong></p>
+                <div class="p-3 mt-2 rounded" style="background: #f7f8fa;">{{ c.question }}</div>
+            </div>
+        </div>
+
+        {% if history_records %}
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>📋 历史病历</span>
+                <small class="text-muted">{{ history_records|length }} 条</small>
+            </div>
+            <div class="card-body p-0" style="max-height: 360px; overflow-y: auto;">
+                {% for r in history_records %}
+                <div class="p-3 {% if not loop.last %}border-bottom{% endif %}">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <strong style="font-size: 0.85rem;">{{ r.visit_date }}</strong>
+                        <div class="d-flex align-items-center gap-2">
+                            <small class="text-muted">{{ r.vet_name or '未知' }}</small>
+                            {% if r.vet_name == session.username %}
+                            <form method="post" action="{{ url_for('record_delete', pet_id=pet.pet_id, record_id=r.record_id) }}"
+                                  onsubmit="return confirm('确定删除这条病历吗？')" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" style="font-size: 0.7rem; padding: 0.1rem 0.4rem;">删除</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <p class="mb-1" style="font-size: 0.82rem;"><strong>诊断：</strong>{{ r.diagnosis or '-' }}</p>
+                    {% if r.treatment %}
+                    <p class="mb-0" style="font-size: 0.82rem;"><strong>治疗：</strong>{{ r.treatment }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted" style="font-size: 0.85rem;">暂无历史病历</p>
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">📝 写回复</h5>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">诊断内容 *</label>
+                        <textarea name="diagnosis" class="form-control" rows="4" required
+                                  placeholder="请输入诊断结果、病情分析...">{{ prefill_diagnosis }}</textarea>
+                        <div class="form-text">诊断结果、病情分析、检查发现等</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">治疗方案</label>
+                        <textarea name="treatment" class="form-control" rows="4"
+                                  placeholder="请输入治疗方案、用药建议、护理注意事项...">{{ prefill_treatment }}</textarea>
+                        <div class="form-text">用药建议、护理措施、饮食注意、复诊时间等</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">提交回复</button>
+                    <a href="{{ url_for('vet_dashboard') }}" class="btn btn-outline-secondary">返回</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

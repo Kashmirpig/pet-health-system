@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}兽医工作台 - 宠物健康管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <p class="text-muted mb-0" style="font-size: 0.85rem;">兽医工作台</p>
+        <h2 class="mb-0">{{ session.username }}，你好</h2>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card stat-card stat-alerts">
+            <div class="stat-icon">📋</div>
+            <div class="stat-label">待回复问诊</div>
+            <div class="stat-value">{{ pending|length }}</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card stat-consult">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">已回复问诊</div>
+            <div class="stat-value">{{ replied|length }}</div>
+        </div>
+    </div>
+</div>
+
+<ul class="nav nav-tabs mb-3" id="vetTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pending-panel" type="button">
+            待回复 <span class="badge rounded-pill bg-danger ms-1">{{ pending|length }}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#replied-panel" type="button">
+            已回复
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="pending-panel">
+        {% if pending %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>宠物主人</th>
+                        <th>宠物</th>
+                        <th>问题</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in pending %}
+                    <tr>
+                        <td style="white-space: nowrap;">{{ c.ask_time.strftime('%m-%d %H:%M') }}</td>
+                        <td>{{ c.pet.owner.username }}</td>
+                        <td>{{ c.pet.pet_name }}</td>
+                        <td>{{ c.question[:40] }}{% if c.question|length > 40 %}...{% endif %}</td>
+                        <td>
+                            <a href="{{ url_for('vet_reply', consultation_id=c.consultation_id) }}"
+                               class="btn btn-sm btn-primary">回复</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-4">暂无待回复问诊 🎉</p>
+        {% endif %}
+    </div>
+
+    <div class="tab-pane fade" id="replied-panel">
+        {% if replied %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>宠物主人</th>
+                        <th>宠物</th>
+                        <th>问题</th>
+                        <th>回复</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in replied %}
+                    <tr>
+                        <td style="white-space: nowrap;">{{ c.ask_time.strftime('%m-%d %H:%M') }}</td>
+                        <td>{{ c.pet.owner.username }}</td>
+                        <td>{{ c.pet.pet_name }}</td>
+                        <td>{{ c.question[:30] }}{% if c.question|length > 30 %}...{% endif %}</td>
+                        <td>{{ c.answer[:30] if c.answer else '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('vet_reply', consultation_id=c.consultation_id) }}"
+                               class="btn btn-sm btn-outline-secondary">编辑</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-4">暂无已回复问诊</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
